@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Examens blancs CIA</title>
+<meta name="claude:search" content="Application d'examens blancs en français pour préparer la certification CIA d'audit interne. On y passe des examens complets ou courts, on s'entraîne par domaine avec correction, on suit son temps et ses scores. Bandeau bleu cobalt, quiz à choix multiples chronométré.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Plus de 3 000 questions originales pour préparer les trois parties du CIA, avec chronomètre et suivi des scores.">
+<meta name="theme-color" content="#1240e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="CIA blanc">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="entete"></header>
+<main id="vue" tabindex="-1"></main>
+<nav id="navigation" aria-label="Navigation principale">
+  <button data-aller="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</button>
+  <button data-aller="entrainement"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg>S'entraîner</button>
+  <button data-aller="historique"><svg viewBox="0 0 24 24"><path d="M4 20V11M12 20V4M20 20v-6"/></svg>Résultats</button>
+  <button data-aller="reglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>À propos</button>
+</nav>
+<dialog id="dialogue" aria-labelledby="dialogue-titre"></dialog>
+<div id="message" role="status" hidden></div>
+<script src="js/moteur.js"></script>
+<script src="banque/partie1.js"></script>
+<script src="banque/partie2.js"></script>
+<script src="banque/partie3.js"></script>
+<script src="banque/calculs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
