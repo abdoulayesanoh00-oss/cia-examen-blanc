@@ -1,6 +1,10 @@
 # CIA Prépa complète
 
-Application web en français pour préparer les trois parties de la certification CIA (Certified Internal Auditor) : cours, restitution, quiz, cartes mémoire et examens blancs. Elle s'installe sur le téléphone et marche sans connexion.
+Application web bilingue, en français et en anglais, pour préparer les trois parties de la certification CIA (Certified Internal Auditor) : cours, restitution, quiz, cartes mémoire et examens blancs. Elle s'installe sur le téléphone et marche sans connexion.
+
+*Bilingual (French and English) study app for the three parts of the CIA exam: course, recall, quizzes, flashcards, and timed mock exams. Tap **EN** at the top right to switch to English.*
+
+Le bouton **FR | EN**, en haut à droite, change la langue à tout moment, même pendant une séance. Les scores, les cartes et la séance en cours sont communs aux deux langues.
 
 ## Le parcours
 
@@ -16,7 +20,7 @@ L'application calcule aussi un rythme de travail selon la date de l'examen et pr
 
 3 501 questions originales, bâties sur 881 notions : 2 012 mises en situation, 1 006 définitions, 322 énoncés à juger, 126 calculs et 35 cas de décision. Une même notion est abordée sous plusieurs angles, mais un examen blanc n'interroge jamais deux fois la même.
 
-Ce ne sont pas de vraies questions de l'examen. Comme le cours, elles ont été rédigées avec une IA, d'après le programme 2025, et n'ont pas été relues par un formateur certifié.
+Ce ne sont pas de vraies questions de l'examen. Comme le cours, elles ont été rédigées avec une IA, dans les deux langues, d'après le programme 2025, et n'ont pas été relues par un formateur certifié.
 
 ### Ajouter des questions
 
@@ -49,7 +53,13 @@ Paragraphe, avec des **mots importants**.
 ? Question de restitution. | point attendu ; point attendu
 ```
 
-Ne reformulez pas une question existante sans raison : les scores enregistrés dépendent de son texte.
+### Version anglaise
+
+Les fichiers `banque/en/` et `cours/en/` reprennent les fichiers français **ligne par ligne, dans le même ordre**, sans les lignes `&`. Toute ligne ajoutée, retirée ou déplacée en français doit l'être aussi en anglais : sinon, le chargement s'arrête avec le message « Traduction décalée ». Les calculs portent leurs deux textes dans `banque/calculs.js`, et l'interface dans `js/app.js`, avec `T('français', 'anglais')`.
+
+Le français fixe l'identifiant des questions et le choix des leurres. Corriger un texte anglais ne touche donc jamais aux scores.
+
+Ne reformulez pas une question française existante sans raison : les scores enregistrés dépendent de son texte.
 
 ## Mettre en ligne avec GitHub Pages
 
@@ -61,7 +71,7 @@ Aucune dépendance à installer.
 
 ```sh
 python3 -m http.server 8000   # puis ouvrir http://localhost:8000
-node --test                   # tests de la banque et du cours
+node --test                   # tests de la banque, du cours et de l'anglais
 ```
 
 La progression est enregistrée dans le navigateur (`localStorage`) et n'est envoyée nulle part.

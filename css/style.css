@@ -145,3 +145,13 @@ header .avance{margin-top:14px}
 .coche input{width:24px;height:24px;margin:0;accent-color:var(--bleu)}
 .carte{border:1.5px solid var(--trait);border-radius:16px;padding:28px 22px;min-height:260px;display:grid;gap:14px;align-content:center}
 .carte h2{font-size:28px;margin:0}
+
+/* Choix de la langue, en haut à droite de chaque écran */
+.langues{float:right;display:flex;margin:0 0 8px 14px;border:1px solid #ffffff80;border-radius:10px;overflow:hidden}
+.langues button{min-width:42px;min-height:40px;padding:0 8px;border:0;background:none;color:#fff;font-size:14px;font-weight:600}
+.langues [aria-pressed=true]{background:#fff;color:var(--bleu)}
+.langues button:focus-visible{outline-offset:-4px}
+.langues [aria-pressed=true]:focus-visible{outline-color:var(--bleu)}
+header .avance,header .chiffres{clear:both}
+.rang b{flex:none}
+@media(max-width:479px){.chrono strong{font-size:23px}.chrono .doux{font-size:13px;white-space:nowrap}}

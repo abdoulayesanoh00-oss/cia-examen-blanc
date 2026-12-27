@@ -1,6 +1,6 @@
 /* Permet d'ouvrir l'application sans connexion : réseau d'abord, copie locale sinon. */
-const CACHE = 'cia-blanc-2';
-const FICHIERS = ['./', 'index.html', 'css/style.css', 'js/moteur.js', 'js/cours.js', 'js/app.js', 'cours/partie1.js', 'cours/partie2.js', 'cours/partie3.js', 'banque/partie1.js', 'banque/partie2.js', 'banque/partie3.js', 'banque/calculs.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'cia-blanc-3';
+const FICHIERS = ['./', 'index.html', 'css/style.css', 'js/moteur.js', 'js/cours.js', 'js/app.js', 'cours/partie1.js', 'cours/partie2.js', 'cours/partie3.js', 'banque/partie1.js', 'banque/partie2.js', 'banque/partie3.js', 'banque/calculs.js', 'banque/en/partie1.js', 'banque/en/partie2.js', 'banque/en/partie3.js', 'cours/en/partie1.js', 'cours/en/partie2.js', 'cours/en/partie3.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>CIA Prépa complète</title>
-<meta name="claude:search" content="Préparation complète en français à la certification CIA d'audit interne : 54 chapitres de cours, restitution de mémoire, quiz, cartes mémoire et examens blancs chronométrés sur les trois parties. On suit sa progression et ses scores. Bandeau bleu cobalt, cours de révision et banque de questions.">
+<meta name="claude:search" content="Préparation complète, en français et en anglais, à la certification CIA d'audit interne (bilingual CIA exam prep): 54 chapitres de cours, restitution de mémoire, quiz, cartes mémoire et examens blancs chronométrés sur les trois parties. On suit sa progression et ses scores. Bandeau bleu cobalt, cours de révision et banque de questions.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Cours, restitution, quiz, cartes mémoire et examens blancs pour préparer les trois parties du CIA.">
+<meta name="description" content="Cours, restitution, quiz, cartes mémoire et examens blancs pour préparer les trois parties du CIA, en français et en anglais.">
 <meta name="theme-color" content="#1240e0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -18,11 +18,11 @@
 <header id="entete"></header>
 <main id="vue" tabindex="-1"></main>
 <nav id="navigation" aria-label="Navigation principale">
-  <button data-aller="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</button>
-  <button data-aller="cours"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg>Cours</button>
-  <button data-aller="cartes"><svg viewBox="0 0 24 24"><path d="M4 8h13v12H4zM8 8V4h12v12h-3"/></svg>Cartes</button>
-  <button data-aller="examens"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>Examens</button>
-  <button data-aller="historique"><svg viewBox="0 0 24 24"><path d="M4 20V11M12 20V4M20 20v-6"/></svg>Résultats</button>
+  <button data-aller="accueil" data-fr="Accueil" data-en="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</button>
+  <button data-aller="cours" data-fr="Cours" data-en="Course"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg>Cours</button>
+  <button data-aller="cartes" data-fr="Cartes" data-en="Cards"><svg viewBox="0 0 24 24"><path d="M4 8h13v12H4zM8 8V4h12v12h-3"/></svg>Cartes</button>
+  <button data-aller="examens" data-fr="Examens" data-en="Exams"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>Examens</button>
+  <button data-aller="historique" data-fr="Résultats" data-en="Results"><svg viewBox="0 0 24 24"><path d="M4 20V11M12 20V4M20 20v-6"/></svg>Résultats</button>
 </nav>
 <dialog id="dialogue" aria-labelledby="dialogue-titre"></dialog>
 <div id="message" role="status" hidden></div>
@@ -35,6 +35,12 @@
 <script src="cours/partie1.js"></script>
 <script src="cours/partie2.js"></script>
 <script src="cours/partie3.js"></script>
+<script src="banque/en/partie1.js"></script>
+<script src="banque/en/partie2.js"></script>
+<script src="banque/en/partie3.js"></script>
+<script src="cours/en/partie1.js"></script>
+<script src="cours/en/partie2.js"></script>
+<script src="cours/en/partie3.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
