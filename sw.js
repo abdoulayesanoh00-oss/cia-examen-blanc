@@ -1,9 +1,9 @@
 /* Permet d'ouvrir l'application sans connexion : réseau d'abord, copie locale sinon. */
-const CACHE = 'cia-blanc-1';
-const FICHIERS = ['./', 'index.html', 'css/style.css', 'js/moteur.js', 'js/app.js', 'banque/partie1.js', 'banque/partie2.js', 'banque/partie3.js', 'banque/calculs.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'cia-blanc-2';
+const FICHIERS = ['./', 'index.html', 'css/style.css', 'js/moteur.js', 'js/cours.js', 'js/app.js', 'cours/partie1.js', 'cours/partie2.js', 'cours/partie3.js', 'banque/partie1.js', 'banque/partie2.js', 'banque/partie3.js', 'banque/calculs.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
@@ -12,7 +12,8 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then((r) => {
+  // « no-cache » : le navigateur vérifie toujours s'il existe une version plus récente.
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => {
     if (r.ok) {
       const copie = r.clone();
       e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copie)));

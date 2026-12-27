@@ -18,6 +18,7 @@
   const PART_DEFINITIONS = 0.15;
 
   const questions = [];
+  const themes = [];
   const parId = new Map();
 
   /** Empreinte stable : l'identifiant d'une question ne change pas si l'on en ajoute d'autres. */
@@ -49,6 +50,7 @@
 
   function famille(partie, domaine, question, membres) {
     if (membres.length < 4) throw new Error(`Famille trop petite : ${question}`);
+    themes.push({ partie, domaine, titre: question, membres });
     for (const m of membres) {
       const autres = membres.filter((x) => x !== m);
       const base = { partie, domaine, cle: `${partie}${domaine}|${question}|${m.nom}` };
@@ -70,6 +72,7 @@
 
   function enonces(partie, domaine, sujet, vrais, faux) {
     if (vrais.length < 3 || faux.length < 3) throw new Error(`Pas assez d'énoncés : ${sujet}`);
+    themes.push({ partie, domaine, titre: sujet, vrais, faux });
     const base = { partie, domaine, nature: 'enonce' };
     for (const v of vrais) {
       const f = trois(faux, v);
@@ -130,13 +133,13 @@
   }
 
   /**
-   * Tire n questions d'un domaine : d'abord les moins vues, jamais deux fois la même notion
+   * Tire n questions d'une liste : d'abord les moins vues, jamais deux fois la même notion
    * tant qu'il en reste de nouvelles.
    */
-  function tirerDomaine(partie, domaine, n, vues = {}, hasard = Math.random, limiterDefinitions = true) {
-    const lot = melanger(questions.filter((q) => q.partie === partie && q.domaine === domaine), hasard)
+  function tirer(source, n, vues = {}, hasard = Math.random) {
+    const lot = melanger(source, hasard)
       .sort((a, b) => (vues[a.id] || 0) - (vues[b.id] || 0));
-    const maxDef = limiterDefinitions ? Math.floor(n * PART_DEFINITIONS) : n;
+    const maxDef = Math.floor(n * PART_DEFINITIONS);
     const pris = [];
     const cles = new Set();
     let definitions = 0;
@@ -158,9 +161,12 @@
   /** Compose une séance pour une partie entière, ou pour un seul domaine. */
   function composer({ partie, domaine, n, vues, hasard = Math.random }) {
     const plan = domaine ? { [domaine]: n } : repartir(partie, n);
-    const lot = Object.entries(plan).flatMap(([d, k]) => tirerDomaine(partie, d, k, vues, hasard));
-    return melanger(lot, hasard).map((q) => ({ id: q.id, ordre: melanger([0, 1, 2, 3], hasard) }));
+    const lot = Object.entries(plan).flatMap(([d, k]) => tirer(questions.filter((q) => q.partie === partie && q.domaine === d), k, vues, hasard));
+    return enItems(lot, hasard);
   }
+  const enItems = (lot, hasard) => melanger(lot, hasard).map((q) => ({ id: q.id, ordre: melanger([0, 1, 2, 3], hasard) }));
+  /** Compose un quiz à partir d'une liste de questions, par exemple celles d'un chapitre. */
+  const composerParmi = (source, n, vues, hasard = Math.random) => enItems(tirer(source, n, vues, hasard), hasard);
 
   /** Résultat d'une séance. Une question sans réponse compte comme fausse, comme à l'examen. */
   function corriger(seance) {
@@ -180,5 +186,5 @@
     return { total, justes, vides, pourcent: total ? Math.round((justes / total) * 100) : 0, domaines };
   }
 
-  return { PARTIES, questions, parId, ajouter, calcul, melanger, repartir, composer, corriger };
+  return { PARTIES, questions, themes, composerParmi, parId, ajouter, calcul, melanger, repartir, composer, corriger };
 });

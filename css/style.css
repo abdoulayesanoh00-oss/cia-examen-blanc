@@ -110,3 +110,38 @@ dialog h2{margin:0}
 .seance header{position:sticky;top:0;z-index:1;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:12px}
 .seance .avance{margin-top:8px}
 .explication{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* Cours */
+nav{grid-template-columns:repeat(5,1fr)}
+h1.moyen{font-size:clamp(24px,6vw,34px);margin-top:4px}
+input:not([type=checkbox]),textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--trait);border-radius:10px;background:var(--carte);color:inherit;font:inherit;font-size:16px}
+textarea{resize:vertical;line-height:1.5}
+.ouvrir{width:100%;border:0;border-top:1px solid var(--trait);background:none;text-align:left;padding:14px 0}
+.ouvrir>span:first-child{display:flex;justify-content:space-between;gap:12px}
+.ouvrir small,.onglets small,.notions small{display:block;color:var(--doux);font-size:14px;font-weight:400}
+.ouvrir .barre{display:block}
+.barre.sans::after{display:none}
+header .avance{margin-top:14px}
+.domaine{padding:22px 0 10px}
+.onglets{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fond);border-radius:12px;padding:4px}
+.onglets button{min-height:54px;border:0;border-radius:9px;background:none;font-weight:600}
+.onglets [aria-pressed=true]{background:var(--bleu);color:#fff}
+.onglets [aria-pressed=true] small{color:#dbe3ff}
+.lecture{display:grid;gap:16px;max-width:68ch;font-size:17px;line-height:1.62;overflow-wrap:anywhere}
+.lecture h2{margin:18px 0 0}
+.lecture h3{margin-top:4px}
+.lecture ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.encart{background:var(--fond);border-radius:12px;padding:16px;display:grid;gap:4px}
+.encart>b{font-family:var(--titre)}
+.piege{background:light-dark(#fff3c4,#3a3110)}
+.notions{margin:0;border-top:2px solid var(--ink)}
+.notions div{padding:12px 0;border-bottom:1px solid var(--trait)}
+.notions dt{font-weight:600}
+.notions dd{margin:2px 0 0}
+.notions small{margin-top:4px;font-size:15px}
+.rappel{display:grid;gap:14px;border-top:1px solid var(--trait);padding-top:22px}
+.points{display:grid;gap:4px}
+.coche{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:10px 0;font-size:16px;font-weight:400;cursor:pointer}
+.coche input{width:24px;height:24px;margin:0;accent-color:var(--bleu)}
+.carte{border:1.5px solid var(--trait);border-radius:16px;padding:28px 22px;min-height:260px;display:grid;gap:14px;align-content:center}
+.carte h2{font-size:28px;margin:0}

@@ -1,7 +1,7 @@
 {
-  "name": "Examens blancs CIA",
-  "short_name": "CIA blanc",
-  "description": "Examens blancs chronométrés pour préparer le CIA",
+  "name": "CIA Prépa complète",
+  "short_name": "CIA Prépa",
+  "description": "Cours, restitution, quiz et examens blancs pour préparer le CIA",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
